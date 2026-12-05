@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18191d">
+  <meta name="description" content="Shape a gesture. Set the scene. Create beautiful hand references with a free, interactive 3D hand posing studio.">
+  <title>Handform — Your gesture, in every detail.</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./refinements.css">
+  <link rel="stylesheet" href="./live-hand.css">
+  <link rel="stylesheet" href="./bulk-export.css">
+  <link rel="stylesheet" href="./hand-appearance.css">
+  <link rel="stylesheet" href="./two-hands.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./live-hand.js"></script>
+  <script type="module" src="./bulk-export.js"></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 4-2 6-6 6h-1c-2 0-3-1-4-2L4 14a1.5 1.5 0 0 1 2-2l2 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14a9 9 0 0 1-10-11A9 9 0 1 0 20 14Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 4v4m0 6v6m8-16v10m0 6v-2m8-14v2m0 6v8M1 8h6m2 6h6m2-8h6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 6h5l2-3h4l2 3h5v14H3Z"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3Zm6 0v18m6-18v18M3 9h18M3 15h18"/></symbol>
+    <symbol id="i-joints" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="12" cy="7" r="3"/><circle cx="19" cy="14" r="2"/><path d="m7.5 14.5 3-5m4-1 3 4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h10a7 7 0 0 1 0 14"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m16 4 5 5-5 5m5-5H11a7 7 0 0 0 0 14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 9a9 9 0 0 1 16-3l2 3m0-5v5h-5M21 15a9 9 0 0 1-16 3l-2-3m0 5v-5h5"/></symbol>
+  </defs></svg>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Handform home"><span class="brand-icon"><svg><use href="#i-hand"/></svg></span><span>handform<span class="brand-period">.</span></span><span class="studio-tag">STUDIO</span></a>
+    <div class="project-title">Untitled gesture <span class="saved-indicator" title="Your work is saved in this browser"></span></div>
+    <div class="header-actions"><button class="quiet-button" id="help-button"><svg><use href="#i-info"/></svg><span>Quick guide</span></button><button class="quiet-button" id="export-button" aria-label="Export image" title="Export image" disabled><svg><use href="#i-download"/></svg><span>Export image</span></button><button class="primary-button" id="generate-dataset" disabled>Generate dataset</button></div>
+  </header>
+  <main class="workspace">
+    <aside class="controls-panel">
+      <div class="panel-intro"><p class="eyebrow">A LITTLE MOVEMENT. ENDLESS POSSIBILITIES.</p><h1>Make it your own.</h1><p>Find the perfect gesture, one joint at a time.</p></div>
+      <nav class="panel-tabs" aria-label="Studio settings"><button class="tab active" data-tab="pose" aria-selected="true"><svg><use href="#i-hand"/></svg>Pose</button><button class="tab" data-tab="model" aria-selected="false"><svg><use href="#i-layers"/></svg>Model</button><button class="tab" data-tab="scene" aria-selected="false"><svg><use href="#i-sun"/></svg>Scene</button></nav>
+      <div class="panel-scroll">
+        <section class="tab-content" id="tab-pose">
+          <div class="section-heading"><h2>Hands in the scene</h2></div><div class="hand-count-options" role="group" aria-label="Number of hands"><button class="secondary-button active" data-hand-count="1" aria-pressed="true">One hand</button><button class="secondary-button" data-hand-count="2" aria-pressed="false">Both hands</button></div>
+          <div id="pair-controls" hidden><div class="hand-edit-options" role="group" aria-label="Hand to edit"><button class="secondary-button" data-edit-hand="left">Edit left</button><button class="secondary-button active" data-edit-hand="right">Edit right</button></div><label class="field-label" for="pair-order">Hand order in the front view</label><div class="select-wrapper"><select id="pair-order"><option value="left-first">Left hand, then right hand</option><option value="right-first">Right hand, then left hand</option></select></div><div class="hand-edit-options pair-layout"><button class="secondary-button" id="pair-palms">Palms inward</button><button class="secondary-button" id="pair-backs">Backs inward</button></div><button id="copy-other-hand" class="text-button">Copy this pose to the other hand</button><div class="range-row"><label for="pair-spacing">Space between hands</label><output id="pair-spacing-value">3.2</output></div><input id="pair-spacing" type="range" min="2.5" max="5.5" step="0.1" value="3.2"></div><p id="editing-hand-label" class="section-description hand-edit-label">Pose your hand</p>
+          <div class="section-heading"><h2>Rotate this hand</h2></div><p class="section-description">Choose Edit left or Edit right above. Rotation applies only to that hand.</p>
+<div class="range-row"><label for="hand-yaw">Turn (palm / back)</label><output id="hand-yaw-value">0?</output></div><input id="hand-yaw" type="range" min="-180" max="180" value="0">
+<div class="range-row"><label for="hand-pitch">Tilt forward / backward</label><output id="hand-pitch-value">0?</output></div><input id="hand-pitch" type="range" min="-180" max="180" value="0">
+<div class="range-row"><label for="hand-roll">Roll left / right</label><output id="hand-roll-value">0?</output></div><input id="hand-roll" type="range" min="-180" max="180" value="0"><div class="section-divider"></div><div class="section-heading"><h2>Start with a gesture</h2><span>6 presets</span></div>
+          <div class="preset-grid" id="preset-grid"></div>
+          <div class="gesture-actions" id="gesture-actions" aria-label="Contact gestures"></div>
+          <div class="contact-section"><div class="section-heading"><h2>Fingertip contact</h2></div><p class="section-description">Choose a pair, or gather several tips at once.</p><div class="contact-fingers" id="contact-fingers"></div><button class="secondary-button full-width" id="meet-fingertips" disabled>Bring tips together</button><p class="contact-status" id="contact-status" role="status">Choose two or more fingertips to meet.</p></div>
+          <div class="section-divider"></div>
+          <div class="section-heading"><h2>Fine-tune the pose</h2><button class="text-button" id="reset-pose" title="Reset all finger joints">Reset</button></div>
+          <p class="section-description">Select a finger, then adjust its joints.</p>
+          <div class="finger-picker" id="finger-picker" aria-label="Select a finger"></div>
+          <div class="selected-finger"><span id="finger-title">Index finger</span><span class="small-tag">JOINT CONTROLS</span></div>
+          <p class="thumb-guidance" id="thumb-guidance" hidden>Move across the palm, lift, then turn the pad inward with opposition. Movement limits adjust together.</p>
+          <p class="thumb-guidance" id="finger-guidance">Sideways movement comes from the knuckle and narrows as it bends. Ring and little fingers can also cup inward at the palm.</p>
+          <div class="curl-control" id="curl-control"><div class="range-row"><label for="finger-curl">Guided curl</label><output id="finger-curl-value">0%</output></div><input id="finger-curl" type="range" min="0" max="100" value="0"><div class="range-limits"><span>Open</span><span>Natural curl</span></div></div>
+          <div class="joint-controls" id="joint-controls"></div>
+          <div class="hint-box"><svg><use href="#i-joints"/></svg><p>Make a fist, keep a finger extended, or invent something entirely your own.</p></div>
+        </section>
+        <section class="tab-content" id="tab-model" hidden>
+          <div class="section-heading"><h2>Choose your hand</h2><span>6 variations</span></div><p class="section-description">Shape, skin, and small human details.</p>
+          <div class="hand-style-options" role="group" aria-label="Hand appearance"><button class="secondary-button" data-hand-style="woman" aria-pressed="true">Woman</button><button class="secondary-button" data-hand-style="man" aria-pressed="false">Man</button></div>
+          <div class="age-options" id="age-options"></div>
+          <p class="model-note">Appearance presets share one rig. Fine-tune the details below.</p>
+          <label class="field-label" for="skin-surface">Skin surface</label><div class="select-wrapper"><select id="skin-surface"><option value="realistic">Realistic skin</option><option value="classic">Classic smooth</option></select><svg><use href="#i-chevron"/></svg></div>
+          <div class="appearance-details">
+            <div class="range-row"><label for="skin-detail">Pores &amp; wrinkles</label><output id="skin-detail-value">70%</output></div><input id="skin-detail" type="range" min="0" max="100" value="70">
+            <div class="range-row"><label for="vein-detail">Veins</label><output id="vein-detail-value">45%</output></div><input id="vein-detail" type="range" min="0" max="100" value="45">
+            <div class="range-row"><label for="muscle-detail">Tendons &amp; muscle definition</label><output id="muscle-detail-value">55%</output></div><input id="muscle-detail" type="range" min="0" max="100" value="55">
+            <label class="toggle-row"><span>Natural nails</span><input type="checkbox" id="natural-nails" checked><span class="toggle-track"></span></label>
+            <div class="range-row"><label for="nail-length">Nail free edge</label><output id="nail-length-value">1 mm</output></div><input id="nail-length" type="range" min="0" max="3" step="0.1" value="1">
+          </div>
+          <div class="section-divider"></div><div class="section-heading"><h2>Handedness</h2></div><div class="segmented" id="handedness"><button data-hand="left">Left hand</button><button data-hand="right" class="active">Right hand</button></div>
+          <div class="section-heading spaced"><h2>Skin tone</h2></div><div class="color-swatches" id="skin-tones"></div>
+          <div class="section-divider"></div><div class="section-heading"><h2>Your model, to go</h2></div><p class="section-description">Download the original rigged GLB model for your 3D workflow.</p><a class="secondary-button full-width" href="./assets/right.glb" download="handform-hand.glb"><svg><use href="#i-download"/></svg>Download 3D model</a>
+          <p class="asset-credit">Model: <a href="https://github.com/immersive-web/webxr-input-profiles/tree/main/packages/assets" target="_blank" rel="noreferrer">WebXR Input Profiles</a> · <a href="./assets/MODEL-LICENSE.txt" target="_blank">License</a></p>
+        </section>
+        <section class="tab-content" id="tab-scene" hidden>
+          <div class="section-heading"><h2>Set the atmosphere</h2></div><p class="section-description">A different light changes everything.</p>
+          <div class="lighting-options" id="lighting-options"><button data-light="day" class="active"><svg><use href="#i-sun"/></svg><strong>Daylight</strong><span>Soft & natural</span></button><button data-light="night"><svg><use href="#i-moon"/></svg><strong>Night</strong><span>Cool & cinematic</span></button><button data-light="studio"><svg><use href="#i-camera"/></svg><strong>Studio</strong><span>Clean & balanced</span></button></div>
+          <div class="range-row spaced"><label for="light-intensity">Light intensity</label><output id="light-intensity-value">100%</output></div><input id="light-intensity" type="range" min="25" max="175" value="100">
+          <div class="range-row spaced"><label for="light-direction">Light direction</label><output id="light-direction-value">−35°</output></div><input id="light-direction" type="range" min="-180" max="180" value="-35">
+          <div class="section-divider"></div><div class="section-heading"><h2>Background</h2></div><div id="backgrounds" class="background-options"></div>
+          <div class="custom-color"><label for="background-color">Custom color</label><input id="background-color" type="color" value="#e4e2eb"></div>
+          <label class="upload-button" for="background-upload"><svg><use href="#i-plus"/></svg>Upload a background<input id="background-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden></label><button class="text-button" id="remove-background" hidden>Remove uploaded background</button>
+          <div class="section-divider"></div><label class="toggle-row"><span>Ground shadow</span><input id="shadow-toggle" type="checkbox" checked><span class="toggle-track"></span></label>
+        </section>
+      </div>
+      <div class="panel-footer"><span class="local-dot"></span>Made for exploring. Saved on your device.</div>
+    </aside>
+    <section class="stage-section" aria-label="3D hand viewport">
+      <div class="stage-topline"><div><span class="eyebrow">YOUR CANVAS</span><h2>A gesture worth creating.</h2></div><div class="history-controls"><button class="icon-button" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg><use href="#i-undo"/></svg></button><button class="icon-button" id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><svg><use href="#i-redo"/></svg></button><span class="toolbar-divider"></span><button class="icon-button" id="reset-view" title="Reset camera" aria-label="Reset camera"><svg><use href="#i-reset"/></svg></button></div></div>
+      <div id="viewport" class="viewport">
+        <div class="viewport-label"><span class="model-indicator"></span><span id="model-label">Adult · Right hand</span><span class="viewport-label-divider"></span><span id="pose-label">Open palm</span></div>
+        <div class="viewport-tools"><button class="canvas-icon" id="toggle-joints" aria-label="Show joint guides" title="Show joint guides" aria-pressed="false"><svg><use href="#i-joints"/></svg></button><button class="canvas-icon" id="toggle-grid" aria-label="Show grid" title="Show grid" aria-pressed="false"><svg><use href="#i-grid"/></svg></button><button class="canvas-icon" id="fullscreen" aria-label="Expand viewport" title="Expand viewport"><svg><use href="#i-expand"/></svg></button></div>
+        <canvas id="hand-canvas" aria-label="Interactive 3D hand. Drag to orbit, scroll to zoom. Use the joint sliders to pose each finger."></canvas>
+        <div class="loading" id="loading"><span class="loader"></span><strong>Getting your hand ready…</strong><span>One moment of possibility.</span></div>
+        <div class="canvas-caption"><span class="caption-mark">&#10035;</span><span>Small adjustments.<br><strong>Infinite expression.</strong></span></div>
+        <div class="view-controls"><button data-view="palm" class="active">Palm</button><button data-view="back">Back</button><button data-view="side">Side</button></div>
+        <div class="zoom-controls"><button id="zoom-out" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button><span id="zoom-label">100%</span><button id="zoom-in" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button></div>
+      </div>
+      <div class="stage-bottomline"><div class="interaction-hints"><span><svg><use href="#i-rotate"/></svg>Drag to orbit</span><span><svg><use href="#i-plus"/></svg>Scroll to zoom</span><span class="pan-hint">Shift + drag to pan</span></div><span class="render-status" id="render-status">Preparing model</span></div>
+      <div class="studio-note"><span class="note-icon"><svg><use href="#i-hand"/></svg></span><p><strong>A reference that moves with your imagination.</strong><span>For artists, designers, and anyone with a gesture in mind.</span></p><span class="note-pill">CREATIVE TOOLS, HUMAN TOUCH.</span></div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="export-dialog"><div class="dialog-heading"><div><p class="eyebrow">READY FOR ITS CLOSE-UP</p><h2>Take your gesture with you.</h2></div><button class="icon-button close-dialog" aria-label="Close export"><svg><use href="#i-close"/></svg></button></div><p class="dialog-description">Export your current pose, camera, and lighting as a PNG.</p><label class="field-label" for="export-size">Image size</label><div class="select-wrapper"><select id="export-size"><option value="1920x1920">Square · 1920 × 1920</option><option value="1920x1080">Landscape · 1920 × 1080</option><option value="1080x1920">Portrait · 1080 × 1920</option><option value="viewport">Match current canvas</option></select><svg><use href="#i-chevron"/></svg></div><label class="toggle-row export-toggle"><span>Transparent background</span><input type="checkbox" id="export-transparent"><span class="toggle-track"></span></label><p class="export-note">A clean image of your hand. Joint guides and the grid are hidden.</p><button class="primary-button full-width" id="download-image"><svg><use href="#i-download"/></svg>Download PNG</button></dialog>
+  <dialog id="help-dialog"><div class="dialog-heading"><div><p class="eyebrow">A QUICK HELLO</p><h2>Your hand. Your possibilities.</h2></div><button class="icon-button close-dialog" aria-label="Close guide"><svg><use href="#i-close"/></svg></button></div><ol class="guide-list"><li><strong>Find a starting point.</strong><span>Pick a gesture in Pose, or start with an open palm.</span></li><li><strong>Make the details yours.</strong><span>Select a finger. Bend each joint and adjust its spread. Try extending the thumb while folding the index finger.</span></li><li><strong>Build your scene.</strong><span>Choose an age and skin tone in Model. Set the background and day or night lighting in Scene.</span></li><li><strong>Find your angle & export.</strong><span>Drag to orbit, scroll to zoom, or Shift + drag to pan. Export a high-resolution PNG, with an optional transparent background.</span></li></ol><p class="export-note">Your scene is saved automatically in this browser. Ctrl/⌘ + Z to undo. Ctrl/⌘ + Shift + Z to redo.</p><button class="primary-button full-width close-dialog">Let's create</button></dialog>
+</body>
+</html>

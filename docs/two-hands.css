@@ -1,0 +1,5 @@
+.hand-count-options,.hand-edit-options{display:flex;gap:8px;margin-bottom:15px}.hand-count-options button,.hand-edit-options button{flex:1}.hand-count-options .active,.hand-edit-options .active{background:#44394f;border-color:#baa6f1;color:#e3d5fb}#pair-controls .range-row{margin-top:20px}#pair-controls input[type=range]{margin:12px 0 14px}.hand-edit-label{margin:12px 0 22px;color:#c5b3e8}
+#prompt-hand-count{width:100%;padding:11px 8px;background:#292231;color:#d6c4e7;border:1px solid #50425d;border-radius:7px;font-size:12px}
+
+.pair-layout{margin-top:12px}.gesture-nav{text-decoration:none!important;white-space:nowrap}#hand-yaw,#hand-pitch,#hand-roll{margin:12px 0 22px}#pair-order{max-width:100%}
+@media(max-width:650px){.header-actions{gap:8px}.gesture-nav{display:inline-flex!important;font-size:12px;padding:8px}.topbar .brand{font-size:21px}.topbar #help-button{display:none}}

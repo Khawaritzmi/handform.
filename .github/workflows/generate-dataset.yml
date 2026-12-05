@@ -1,0 +1,58 @@
+name: Generate dataset
+
+on:
+  workflow_dispatch:
+    inputs:
+      gesture:
+        description: Gesture preset
+        type: choice
+        options: [all, open, fist, point, peace, thumbs-up, relaxed]
+        default: all
+        required: true
+      count:
+        description: Images per gesture (1–1000)
+        type: number
+        default: 10
+        required: true
+      size:
+        description: Square image width in pixels
+        type: choice
+        options: ['512', '1024', '1920']
+        default: '512'
+        required: true
+      seed:
+        description: Sampling seed (0–4294967295)
+        type: number
+        default: 42
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser automation
+        run: python -m pip install playwright==1.56.0
+      - name: Render with the runner's Google Chrome
+        env:
+          GESTURE: ${{ inputs.gesture }}
+          COUNT: ${{ inputs.count }}
+          SIZE: ${{ inputs.size }}
+          SEED: ${{ inputs.seed }}
+        run: python scripts/generate_dataset.py --gesture "$GESTURE" --count "$COUNT" --size "$SIZE" --seed "$SEED"
+      - name: Upload labeled dataset
+        uses: actions/upload-artifact@v7
+        with:
+          path: handform-dataset.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
